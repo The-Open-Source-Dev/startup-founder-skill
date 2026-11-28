@@ -8,7 +8,7 @@ Pressure-test a startup before you build it. Compare real competitors, debate th
 
 ## Install with one prompt
 
-Paste this into an AI coding agent with web and file access. Add your startup idea on the last line to run the skill right away.
+Paste this into an AI coding agent with web and file access to install the skill.
 
 ```text
 Download the Startup Founder Skill from this GitHub release:
@@ -16,20 +16,10 @@ https://github.com/The-Open-Source-Dev/startup-founder-skill/releases/latest/dow
 
 Extract the ZIP and read startup-validation/SKILL.md. Keep the entire
 startup-validation folder together, including references and scripts.
-If this agent supports installable skills, install the folder in the
-configured skills directory. If it uses project instructions instead,
-keep the folder in this workspace and apply SKILL.md directly. If a version
-is already installed, stage this copy in the workspace.
-
-If I include a startup idea below, run the skill on it. Research current
-competitors, use live subagents for the debate when available, and label
-all fictional buyer responses and roleplay as simulated. Compare the
-prices I provide and produce a PDF ending with the startup scorecard.
-If I leave the idea blank, confirm setup and tell me how to invoke it.
-Report the folder you used and any capability your environment lacks.
-
-My startup idea, target buyers, market, and optional prices:
-[Paste here]
+Install the folder in your configured skills directory if supported.
+If a version is already installed or skill installation is unavailable,
+stage this copy in the workspace.
+Confirm the setup and report the folder path.
 ```
 
 ## What you get
