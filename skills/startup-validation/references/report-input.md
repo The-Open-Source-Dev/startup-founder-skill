@@ -6,7 +6,7 @@ Create a UTF-8 JSON brief and run:
 python scripts/render_report.py brief.json report.pdf
 ```
 
-Use the bundled workspace Python with ReportLab when available. The helper writes only the named PDF and rejects incomplete or inconsistent input before rendering. For a script-independent route, follow the same evidence labels and count checks with the host PDF tooling. For scripts that need glyphs beyond the bundled font, use a PDF route with a font that covers the report language.
+Run the helper from this skill directory or use the full path to `scripts/render_report.py`. Use a Python environment with ReportLab, such as the host's workspace runtime or an existing virtual environment. The helper writes the named PDF and rejects incomplete or inconsistent input before rendering. The host's PDF tooling can also produce the report with the same evidence labels and count checks. For languages beyond the glyph coverage of the bundled font, choose a PDF route with a font that covers the report language.
 
 ## Common fields
 

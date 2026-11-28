@@ -2,24 +2,49 @@
 
 Pressure-test a startup before you build it. Compare real competitors, debate the business, explore pricing with simulated buyers, and turn the findings into a PDF with the first test to run.
 
+Install in Claude Code, Codex, Cursor, Google Antigravity, GitHub Copilot, or another coding agent that supports the Agent Skills format.
+
 [![Download skill ZIP](assets/download-skill.png)](https://github.com/The-Open-Source-Dev/startup-founder-skill/releases/latest/download/startup-validation.zip)
 
 ![Animated workflow showing competitor research, a subagent debate, pricing scenarios, and the final scorecard](assets/validation-workflow.gif)
 
 ## Install with one prompt
 
-Paste this into an AI coding agent with web and file access to install the skill.
+Paste this into your coding agent with web and file access.
 
 ```text
-Download the Startup Founder Skill from this GitHub release:
+Download and install the Startup Founder Skill from this GitHub release.
 https://github.com/The-Open-Source-Dev/startup-founder-skill/releases/latest/download/startup-validation.zip
 
-Extract the ZIP and read startup-validation/SKILL.md. Keep the entire
-startup-validation folder together, including references and scripts.
-Install the folder in your configured skills directory if supported.
-If a version is already installed or skill installation is unavailable,
-stage this copy in the workspace.
-Confirm the setup and report the folder path.
+Extract the ZIP and keep startup-validation, its SKILL.md, references, and
+scripts together. Use the following project-scoped installation path.
+
+Claude Code: .claude/skills/startup-validation/
+Codex, Cursor, or Google Antigravity: .agents/skills/startup-validation/
+GitHub Copilot: .github/skills/startup-validation/
+Other coding agents: use this host's documented Agent Skills directory.
+
+If installation is unavailable or a copy is already installed, stage the
+downloaded folder in the workspace. Confirm the folder containing SKILL.md.
+```
+
+## Manual installation and GitHub CLI
+
+Copy the entire `startup-validation` folder out of the ZIP into the skills directory for your agent. Use a project directory for the current repository or a user directory for your local projects.
+
+| Agent | Project skills directory | User skills directory |
+| --- | --- | --- |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` · [Claude Code docs](https://code.claude.com/docs/en/skills#skills-locations) |
+| Codex | `.agents/skills/` | `~/.agents/skills/` · [OpenAI docs](https://developers.openai.com/api/reference/cli) |
+| Cursor | `.agents/skills/` or `.cursor/skills/` | `~/.cursor/skills/` · [Cursor docs](https://cursor.com/help/customization/skills) |
+| Google Antigravity | `.agents/skills/` | `~/.gemini/config/skills/` · [Antigravity docs](https://antigravity.google/docs/skills) |
+| GitHub Copilot | `.github/skills/` or `.agents/skills/` | `~/.copilot/skills/` · [Copilot docs](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) |
+| Other coding agents | Use the directory documented by your agent. | Agents with workspace file access can also read the extracted `SKILL.md` directly. [Agent Skills specification](https://agentskills.io/specification) |
+
+With a recent GitHub CLI, run this from the target project. Replace `codex` with the agent identifier for your editor. Run `gh skill install --help` to see the identifiers available in your version. [GitHub CLI docs](https://cli.github.com/manual/gh_skill_install)
+
+```sh
+gh skill install The-Open-Source-Dev/startup-founder-skill startup-validation --agent codex --scope project
 ```
 
 ## What you get
@@ -34,16 +59,16 @@ Confirm the setup and report the folder path.
 
 The scorecard covers marketing difficulty, growth potential, success potential, customer demand, competitive differentiation, monetization potential, and execution feasibility. For marketing difficulty, **10 means hardest**. The other scores use **10 for strongest**. The report labels simulated answers and explains which findings come from sources or observed behavior.
 
-## Use it in Codex
+## Use the skill
 
-Once installed, invoke it by name.
+Ask your agent to use `startup-validation` by name. Claude Code and Antigravity can use `/startup-validation`. In Codex, use `$startup-validation`. If the skill does not appear, open a new session in the project where you installed it.
 
 ```text
-Use $startup-validation to evaluate a shift-swap app for independent cafés
+Use the startup-validation skill to evaluate a shift-swap app for independent cafés
 in the U.S. Compare $19, $39, and $59 per location per month and give me
 a PDF with the first real experiment I should run.
 ```
 
-The included PDF renderer uses Python and ReportLab. The skill also describes how to use the agent's available PDF tooling while preserving the full report.
+The included PDF renderer uses Python and ReportLab. Agents can also use their available PDF tools. When live subagents are unavailable, the skill labels the debate as simulated roleplay.
 
-[Read the skill instructions](startup-validation/SKILL.md) · [Browse releases](https://github.com/The-Open-Source-Dev/startup-founder-skill/releases)
+[Read the skill instructions](skills/startup-validation/SKILL.md) · [Browse releases](https://github.com/The-Open-Source-Dev/startup-founder-skill/releases)
