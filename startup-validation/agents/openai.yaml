@@ -1,0 +1,4 @@
+interface:
+  display_name: "Startup Validation"
+  short_description: "Compare competitors, test pricing, and rate ideas"
+  default_prompt: "Use $startup-validation to research competitors, debate my idea, simulate buyer responses to pricing, and end the PDF with ratings out of 10."
